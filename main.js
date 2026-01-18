@@ -410,6 +410,7 @@ class BreakoutGame {
   // パドル更新
   updatePaddle(deltaTime) {
     const speed = this.getScaled(CONFIG.PADDLE_SPEED) * deltaTime;
+    const isKeyboardActive = this.keys.left || this.keys.right;
 
     // キーボード入力
     if (this.keys.left) {
@@ -419,8 +420,8 @@ class BreakoutGame {
       this.paddle.x += speed;
     }
 
-    // マウス/タッチ入力
-    if (this.mouseX !== null) {
+    // マウス/タッチ入力（キーボード操作中は無効）
+    if (this.mouseX !== null && !isKeyboardActive) {
       const targetX = this.mouseX - this.paddle.width / 2;
       // スムーズに追従
       const diff = targetX - this.paddle.x;
